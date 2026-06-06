@@ -1,98 +1,53 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Stack } from 'expo-router';
+import { ScrollView, View } from 'react-native';
+import { Appbar, Avatar, Card, IconButton, Text } from 'react-native-paper';
+import styles from './AppStyles'; // Pastikan file AppStyles.tsx kamu sudah diupdate (lihat di bawah)
+import userData from './data.json'; // Pastikan path data.json benar
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// ✅ Menggunakan warna premium Aegis Call
+const AEGIS_NAVY = '#003B71';
+const BACKGROUND_GREY = '#F1F5F9'; // Warna background premium
 
-export default function HomeScreen() {
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.appContainer}>
+      {/* 1. Rombak Total Header: Material Appbar */}
+      <Stack.Screen options={{ headerShown: false }} />
+      <Appbar.Header elevated style={styles.appbarHeader}>
+        <Appbar.Content title="VIP Aegis Call" titleStyle={styles.appbarTitle} />
+        <Appbar.Action icon="magnify" color="#fff" onPress={() => {}} />
+        <Appbar.Action icon="dots-vertical" color="#fff" onPress={() => {}} />
+      </Appbar.Header>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* 2. Rombak Total Container: Modern ScrollView */}
+      <ScrollView contentContainerStyle={styles.layarUtama} style={styles.scrollView}>
+        {/* Banner Ringkasan (Optional - Tambah Nilai Profesional) */}
+        <View style={styles.summaryBanner}>
+          <Text variant="titleMedium" style={styles.summaryText}>Total Member Terverifikasi</Text>
+          <Text variant="displaySmall" style={styles.summaryCount}>{userData.length}</Text>
+        </View>
+        
+        <Text variant="labelLarge" style={styles.sectionHeader}>Daftar Pengguna</Text>
+
+        {userData.map((user, index) => (
+          // 3. Rombak Total Card: Premium Card & Layout
+          <Card key={index} style={styles.cardPremium} mode="elevated" onPress={() => {}}>
+            <View style={styles.cardInternalLayout}>
+              {/* Avatar: Round & Subtle Ring */}
+              <Avatar.Image size={60} source={{ uri: user.photo_url }} style={styles.avatarRing} />
+              
+              {/* Text details container (Hierarki Visual) */}
+              <View style={styles.detailsContainer}>
+                <Text variant="titleMedium" style={styles.userNamePremium}>{user.name}</Text>
+                <Text variant="bodyMedium" style={styles.userEmailPremium}>{user.email}</Text>
+              </View>
+              
+              {/* 4. Rombak Total: Tambah Interaction Cue (Chevron Icon) */}
+              <IconButton icon="chevron-right" size={24} iconColor="#94A3B8" />
+            </View>
+          </Card>
+        ))}
+      </ScrollView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
